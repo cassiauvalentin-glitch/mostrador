@@ -257,7 +257,7 @@ const A={ejemplos,ir:d=>{vista=d.v;pintar()},cerrar:()=>dlg.close(),agregar:d=>{
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){e.preventDefault();A[b.dataset.a](b.dataset)}});
 window.addEventListener('beforeunload',e=>{if(carro.length)e.preventDefault()});
 
-async function arrancar(){try{await abrirDB();const t=await leer('datos');if(t){const d=JSON.parse(t);if(!valida(d))throw Error('datos dañados');S=d}archivo=await leer('archivo')||null;navigator.storage?.persist?.().catch(()=>{});pintar()}
+async function arrancar(){try{await abrirDB();const t=await leer('datos');if(t){const d=JSON.parse(t);if(!valida(d))throw Error('datos dañados');S=d}archivo=await leer('archivo')||null;navigator.storage?.persist?.().catch(()=>{});pintar();if(location.search==='?ejemplo'&&!S.prods.length&&!S.ventas.length)await ejemplos()}
  catch(e){console.error(e);app.innerHTML='<div class="caja"><h1>No pude abrir tus datos</h1><p>Cerrá las otras ventanas del programa y abrilo de nuevo con Chrome o Edge, sin modo incógnito. No borres el historial: tus datos pueden seguir ahí.</p></div>'}}
 // Una sola ventana a la vez: dos abiertas se pisarían los datos.
 if(navigator.locks)navigator.locks.request('mostrador-prueba',{ifAvailable:true},l=>{if(!l){app.innerHTML='<div class="caja"><h1>Ya está abierto en otra ventana</h1><p>Usá esa ventana, o cerrala y volvé a cargar esta.</p></div>';return}arrancar();return new Promise(()=>{})}).catch(arrancar);else arrancar();
